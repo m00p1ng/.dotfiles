@@ -94,7 +94,7 @@
 
     # AI
     claude-code = {
-      enable = false;
+      enable = true;
       my-plugins = {
         rtk = true;
         caveman = true;
@@ -114,7 +114,7 @@
     };
 
     opencode = {
-      enable = false;
+      enable = true;
     };
 
     pi-coding-agent = {

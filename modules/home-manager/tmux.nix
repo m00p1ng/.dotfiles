@@ -16,6 +16,18 @@ with lib; let
     src = ../../config/tmux/plugins/tmux-url-picker;
   };
 
+  catppuccinLatest = tmuxPlugins.mkTmuxPlugin {
+    pluginName = "catppuccin";
+    version = "2.3.2";
+    rtpFilePath = "catppuccin.tmux";
+    src = pkgs.fetchFromGitHub {
+      owner = "catppuccin";
+      repo = "tmux";
+      rev = "32d0a8d95d562dd064a62a09d41af136561ae659";
+      hash = "sha256-BIuMmx+UQR3pX692yRYQprpnSYxnusmydHUOVSnbTIU=";
+    };
+  };
+
   interactiveProcessPattern = concatStringsSep "|" cfg.interactivePrograms;
 
   # cleanCmd = "#{s/^\\\\.(.+)-wrap.*$/\\\\1/:pane_current_command}";
@@ -58,6 +70,8 @@ in {
           "^codex [a-z0-9]{10,}$"
           "^claude [a-z0-9]{10,}$"
           "^copilot [a-z0-9]{10,}$"
+          "^opencode [a-z0-9]{10,}$"
+          "^pi [a-z0-9]{10,}$"
         ];
         session = [
           {
@@ -93,7 +107,7 @@ in {
       plugins = with tmuxPlugins; [
         {
           # https://github.com/catppuccin/tmux
-          plugin = catppuccin;
+          plugin = catppuccinLatest;
           extraConfig =
             #bash
             ''

@@ -77,11 +77,25 @@ format_duration() {
 }
 
 get_title() {
-  if [[ ${#title} -gt $LIMIT_TITLE ]]; then
-    echo "${title:0:$LIMIT_TITLE}..."
-  else
-    echo "$title"
-  fi
+  printf '%s' "$title" | python3 -c '
+import sys
+
+title = sys.stdin.read()
+limit = int(sys.argv[1])
+count = 0
+shortened = []
+
+for char in title:
+    # Thai vowels and marks do not use up the title limit.
+    counts = not ("\u0e00" <= char <= "\u0e7f") or "\u0e01" <= char <= "\u0e2e"
+    if counts and count >= limit:
+        break
+    shortened.append(char)
+    count += counts
+
+result = "".join(shortened)
+sys.stdout.write(result + ("..." if len(result) < len(title) else ""))
+  ' "$LIMIT_TITLE"
 }
 
 parse_result "$(meeting_query)"
