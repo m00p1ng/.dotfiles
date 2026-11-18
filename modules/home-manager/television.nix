@@ -88,6 +88,9 @@ in {
               # git town
               "git town delete"
               "git delete"
+
+              "git rename"
+              "git town rename"
             ];
             git-log = [
               "git log"
