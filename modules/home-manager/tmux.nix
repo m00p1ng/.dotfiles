@@ -183,6 +183,8 @@ in {
           bind-key -N "Rename pane"               P   command-prompt -p "(rename-pane)" -I "#{pane_title}" "select-pane -T '%%'"
           bind-key -N "Toggle pane border status" +   if-shell -F '#{||:#{==:#{pane-border-status},top},#{==:#{pane-border-status},}}' 'set pane-border-status off' 'set pane-border-status top'
           bind-key -N "Open Sesh"                 T   display-popup -E -w 80% -h 70% -d '#{pane_current_path}' -T 'Sesh' tv sesh
+          bind-key -N "last-session (via sesh)"   L   run-shell "sesh last"
+
           # bind-key -N "Open popup"                A   display-popup -E -w 80% -h 80% -d '#{pane_current_path}' -E 'fish'
 
           ${interactiveNavigatorConfig}

@@ -114,7 +114,7 @@
     };
 
     opencode = {
-      enable = true;
+      enable = false;
     };
 
     pi-coding-agent = {
